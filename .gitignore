@@ -1,0 +1,16 @@
+# Build products
+build/
+**/build/
+*.o
+*.obj
+*.exe
+*.out
+
+# Editors and OS files
+.DS_Store
+*.swp
+
+# Generated captures and data
+*.pcap
+*.pcapng
+open_ports.json

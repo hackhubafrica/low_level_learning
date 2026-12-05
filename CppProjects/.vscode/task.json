@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "Build current C/C++ file",
+      "command": "mkdir -p build && if [[ \"${fileExtname}\" == \".c\" ]]; then clang -std=c17 -Wall -Wextra -Wpedantic -g \"${file}\" -o \"build/${fileBasenameNoExtension}\"; else clang++ -std=c++17 -Wall -Wextra -Wpedantic -g \"${file}\" -o \"build/${fileBasenameNoExtension}\"; fi",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$gcc"],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ],
+  "version": "2.0.0"
+}
