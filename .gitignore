@@ -1,6 +1,8 @@
 # Build products
 build/
 **/build/
+target/
+**/target/
 *.o
 *.obj
 *.exe
@@ -14,3 +16,5 @@ build/
 *.pcap
 *.pcapng
 open_ports.json
+c/diskmgr/diskmgr
+rust/Cargo.lock

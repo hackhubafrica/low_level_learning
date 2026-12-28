@@ -1,52 +1,58 @@
 # Low-Level Learning
 
-A hands-on repository for learning systems, networking, C, C++, and low-level computing concepts.
+A practical lab for learning compiled languages and applying them to systems
+programming, operating systems, networking, and security engineering.
 
-> Work in this repository is for learning and authorized testing only. Network tools must be used only on systems you own or have explicit permission to test.
+> Use networking and security exercises only on systems you own or have
+> explicit permission to test.
 
-## Repository layout
+## Language tracks
 
-- `CppProjects/` — C and C++ exercises
-- `CppProjects/networking/` — networking examples and diagnostics
+Each track has its own source, toolchain instructions, language background,
+trade-offs, and project sequence:
 
-## Getting started
+- [`c/`](./c/README.md) — C foundations and close-to-the-metal programming
+- [`rust/`](./rust/README.md) — memory-safe systems programming
+- [`go/`](./go/README.md) — concurrency, networking, and practical systems tools
+- [`zig/`](./zig/README.md) — explicit low-level control and cross-compilation
 
-Requirements:
+The original [`CppProjects/`](./CppProjects/) folder contains earlier C/C++
+exercises and networking experiments. New language-specific work should go in
+the corresponding track above.
 
-- A C compiler (`clang` or `gcc`)
-- A C++ compiler (`clang++` or `g++`)
-- `make`
-- Linux for socket examples
+## Toolchains
 
-Build the basic examples:
+Install the toolchain for the track you want to work on:
+
+| Track | Toolchain |
+|---|---|
+| C | `clang` or `gcc`, plus `make` |
+| Rust | `rustc` and `cargo` |
+| Go | `go` |
+| Zig | `zig` |
+
+Build and run the starter in a track's README. For example:
 
 ```sh
-make -C CppProjects
+make -C c run
+(cd rust && cargo run)
+(cd go && go run .)
+(cd zig && zig run src/main.zig)
 ```
 
-Build a single file:
+Generated executables and build output should stay untracked.
 
-```sh
-clang -std=c17 -Wall -Wextra -Wpedantic CppProjects/hello.c -o build/hello
-clang++ -std=c++17 -Wall -Wextra -Wpedantic CppProjects/networking/dns_lookup.cpp -o build/dns_lookup
-```
+## Shared learning sequence
 
-Run built programs from the repository root:
+1. Language syntax, toolchain, formatting, and testing
+2. Data representation, memory, errors, and resource lifetime
+3. Files, processes, command-line tools, and operating-system interfaces
+4. Threads, concurrency, and synchronization
+5. Networking and protocol implementations in controlled environments
+6. Performance measurement, debugging, and cross-compilation
+7. Larger systems projects, with kernel development only after the required
+   operating-system and architecture fundamentals
 
-```sh
-./build/hello
-```
-
-## Learning plan
-
-1. **C foundations** — variables, control flow, pointers, memory, and the standard library
-2. **C++ foundations** — classes, RAII, templates, and the standard library
-3. **Systems programming** — processes, files, signals, threads, and synchronization
-4. **Operating-system concepts** — virtual memory, scheduling, filesystems, and devices
-5. **Networking** — sockets, protocols, packet inspection, and network diagnostics
-6. **Kernel development** — kernel architecture and environment setup, followed by small modules
-7. **Security engineering** — defensive debugging, fuzzing, exploitation awareness, and remediation
-
-## Contributing
-
-Keep each example focused, compile cleanly with warnings enabled, and document any privilege or platform requirements in its source or comments. Do not commit binaries, build directories, credentials, captures, or secrets.
+The language tracks are not a ranking. Each makes different trade-offs; the
+project goal is to understand those trade-offs by implementing and comparing
+similar programs in more than one language.
